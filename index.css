@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-pitch: #07090a;
+  --color-pitch-soft: #0d1110;
+  --color-panel: #111513;
+  --color-panel-soft: #161b18;
+  --color-line: rgba(201, 164, 73, 0.14);
+  --color-gold: #c9a449;
+  --color-gold-soft: #e3c878;
+  --color-gold-dim: #8a7136;
+  --color-ivory: #f3f1e7;
+  --color-mist: #8a9189;
+  --color-live: #d6584f;
+
+  --color-conf-afc: #4fae8a;
+  --color-conf-caf: #cc7a4b;
+  --color-conf-concacaf: #5b7fd6;
+  --color-conf-conmebol: #6fb3d2;
+  --color-conf-ofc: #9b7fd1;
+  --color-conf-uefa: #c9a449;
+
+  /* Host-nation accent trio — used functionally (host badges, the live
+     ticker, map-style accents) rather than as decoration everywhere. */
+  --color-host-usa: #4f7cdb;
+  --color-host-usa-red: #d6584f;
+  --color-host-mex: #2fa86b;
+  --color-host-mex-red: #cc4b3f;
+  --color-host-can: #d6453f;
+
+  --font-display: "Fraunces", serif;
+  --font-score: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-pitch);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-pitch);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dim);
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-flicker {
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes risein {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-risein {
+  animation: risein 0.6s cubic-bezier(.2,.7,.3,1) both;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 2.5rem;
+  animation: ticker 38s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(220px) rotate(540deg); opacity: 0; }
+}
+.animate-confetti {
+  animation: confetti-fall 1.8s cubic-bezier(.3,.6,.6,1) forwards;
+}
